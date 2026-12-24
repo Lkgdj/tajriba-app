@@ -45,25 +45,25 @@ jobs:
           mkdir -p build/ios/ipa/Payload
           cp -r build/ios/iphoneos/Runner.app build/ios/ipa/Payload/
           cd build/ios/ipa
-          zip -r tajriba-unsigned.ipa Payload
-          ls -lh tajriba-unsigned.ipa
+          zip -r jordy-countdown-unsigned.ipa Payload
+          ls -lh jordy-countdown-unsigned.ipa
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: tajriba-unsigned-ipa
-          path: build/ios/ipa/tajriba-unsigned.ipa
+          name: jordy-countdown-unsigned-ipa
+          path: build/ios/ipa/jordy-countdown-unsigned.ipa
           retention-days: 30
 
       - name: Publish direct download release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="v1.0.0-ios"
+          TAG="v2.0.0-ios"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" build/ios/ipa/tajriba-unsigned.ipa --clobber
+            gh release upload "$TAG" build/ios/ipa/jordy-countdown-unsigned.ipa --clobber
           else
-            gh release create "$TAG" build/ios/ipa/tajriba-unsigned.ipa \
-              --title "تطبيق تجربة (iOS - غير موقّع)" \
-              --notes "ملف IPA غير موقّع مبني تلقائياً من كود Flutter. يمكنك تثبيته على الآيفون عبر AltStore أو SideStore أو Sideloadly أو TrollStore."
+            gh release create "$TAG" build/ios/ipa/jordy-countdown-unsigned.ipa \
+              --title "عدّاد النزول — Jordy (iOS v2.0.0)" \
+              --notes "تطبيق عدّاد النزول بتوقيت Jordy الرسمي (2:00 ظهراً بتوقيت السعودية، الخميس 24 ديسمبر 2026) مع تنبيهات الآيفون، الجدول الزمني، الاختصارات السريعة، وقائمة التجهيز والأفكار."
           fi
